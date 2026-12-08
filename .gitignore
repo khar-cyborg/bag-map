@@ -1,0 +1,5 @@
+# Only the page and README are published. Photos and working copies stay local.
+/*
+!/index.html
+!/README.md
+!/.gitignore

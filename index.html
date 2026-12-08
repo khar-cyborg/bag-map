@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Where each thing goes in a GODS Ghost X office backpack: a 3D packing map you can turn, open and pack step by step.">
+<title>Ghost X Bag Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: studio sheet. The bag sits on a grey photo sweep at left (sticky on wide screens); the index of places and pockets is at right; packing order, checklist, facts and open questions follow below. */
+:root{
+  --bg:#e7e8eb; --panel:#f6f6f8; --ink:#141518; --muted:#585b63; --line:#cbcdd3; --hover:#dddfe3;
+  --accent:#c21f1a; --accent-ink:#ffffff; --chip:#18191c; --chip-ink:#f3f3f5; --focus:#2457d6;
+  --stage-top:#f7f7f9; --stage-bot:#c3c5cb; --veil:rgba(246,246,248,.9);
+  --display:"Chakra Petch","Bahnschrift","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101113; --panel:#1a1b1e; --ink:#ececef; --muted:#a3a6ae; --line:#2e3035; --hover:#232529;
+  --accent:#ff4a3d; --accent-ink:#1a0504; --chip:#ececef; --chip-ink:#111214; --focus:#8aabff;
+  --stage-top:#3a3c42; --stage-bot:#141517; --veil:rgba(26,27,30,.9); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101113; --panel:#1a1b1e; --ink:#ececef; --muted:#a3a6ae; --line:#2e3035; --hover:#232529;
+  --accent:#ff4a3d; --accent-ink:#1a0504; --chip:#ececef; --chip-ink:#111214; --focus:#8aabff;
+  --stage-top:#3a3c42; --stage-bot:#141517; --veil:rgba(26,27,30,.9); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.head{padding-block:28px 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
+h1{font:600 clamp(1.9rem,4.4vw,3rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+.meta{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;letter-spacing:.04em;color:var(--ink)}
+.lede{margin:0;max-width:44ch;color:var(--muted);font-size:14.5px}
+
+/* top: stage + index */
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:0 8px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);height:min(78vh,720px);min-height:420px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--stage-top),var(--stage-bot));isolation:isolate}
+#gl,#gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl canvas{cursor:grab}
+#labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lbl{position:absolute;left:0;top:0;margin:-15px 0 0 -15px;display:flex;align-items:center;gap:6px;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;transition:opacity .2s}
+.lbl.dim{opacity:.32}
+.lbl .lname{display:none;background:var(--veil);color:var(--ink);font:600 12.5px/1 var(--body);padding:7px 9px;border-radius:7px;white-space:nowrap}
+.lbl.on .lname{display:block}
+.code{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--chip);color:var(--chip-ink);font:600 13px/1 var(--mono);flex:none}
+.lbl.on .code,.zone.on .zrow .code,.steps li.on .sn{background:var(--accent);color:var(--accent-ink)}
+.lbl.fit .code{width:26px;height:26px;font-size:12px;border-radius:999px}
+.lbl.slot{margin:-12px 0 0 -16px}
+.lbl.slot .code{width:auto;min-width:32px;height:24px;padding:0 5px;font-size:11.5px;border-radius:6px;background:var(--veil);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lbl.slot.on .code{box-shadow:none}
+.cap{position:absolute;left:12px;top:12px;max-width:min(40ch,calc(100% - 24px));margin:0;z-index:3;background:var(--veil);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cap strong{display:block;font:600 13px/1.3 var(--display);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.hint{position:absolute;right:14px;top:14px;margin:0;z-index:3;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bar,.packbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.seg{display:inline-flex;background:var(--veil);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:0 13px;min-height:36px;border-radius:8px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink)}
+.btn{border:0;border-radius:10px;min-height:42px;padding:0 16px;font-weight:600;font-size:14px;cursor:pointer;background:var(--veil);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.spin{display:inline-flex;align-items:center;gap:7px;padding:0 14px}
+.btn.spin svg{width:17px;height:17px;flex:none}
+.btn.spin[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink)}
+.btn.spin[aria-pressed="true"] svg{animation:turn 1.4s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.packbar .pk{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--veil);padding:14px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+.grp{display:flex;gap:6px}
+.bar .grp{margin-left:auto}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;z-index:4;color:var(--muted)}
+.fallback p{max-width:34ch;margin:0}
+
+.index h2,.lower h2{font:600 1.05rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.index h3{font:600 .85rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
+.load{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.load b{color:var(--ink);font:600 13.5px var(--mono);font-variant-numeric:tabular-nums}
+.zone{border-top:1px solid var(--line)}
+.zone:last-child{border-bottom:1px solid var(--line)}
+.zone.on{background:var(--panel);border-radius:12px;border-color:transparent}
+.zone.on + .zone{border-top-color:transparent}
+.zrow{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 8px;background:none;border:0;text-align:left;cursor:pointer;border-radius:12px}
+.zrow:hover{background:var(--hover)}
+.zone.on .zrow:hover{background:transparent}
+.zt{min-width:0;display:block}
+.zn{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.zw{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:1px}
+.zi{display:block;font-size:13.5px;margin-top:5px}
+.zm{font:500 12px/1.45 var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.zdet{padding:0 12px 14px 50px}
+.why{margin:0 0 10px;max-width:60ch}
+.items{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:2px}
+.it{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;background:none;border:0;padding:6px 8px;border-radius:8px;cursor:pointer}
+.it:hover{background:var(--hover)}
+.it.on{background:var(--hover);box-shadow:inset 0 0 0 1px var(--accent)}
+.in{font-weight:600;font-size:14px}
+.is{grid-column:1;color:var(--muted);font-size:13px}
+.ig{grid-column:2;grid-row:1 / span 2;align-self:center;font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.inote{margin:0 8px 6px;font-size:13px;color:var(--muted);max-width:58ch}
+.tip{margin:0;font-size:13.5px;max-width:60ch}
+.tl{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+
+/* pockets inside a zone */
+.slots{display:grid;gap:6px;margin:0 0 12px}
+.sl{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 8px;align-items:center;background:none;border:0;padding:5px 6px;text-align:left;border-radius:8px;cursor:pointer}
+.sl:hover{background:var(--hover)}
+.scode{grid-row:1 / span 2;display:inline-grid;place-items:center;height:24px;min-width:32px;padding:0 4px;border:1.5px solid var(--ink);border-radius:6px;font:600 11.5px/1 var(--mono)}
+.scode.plain{border-style:dashed;border-color:var(--muted)}
+.sname{font-weight:600;font-size:14px;line-height:1.3}
+.swhere{color:var(--muted);font-size:12.5px;line-height:1.35}
+.slot.on .scode{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.slot .items{margin:0 0 4px 46px}
+.free{margin:0 0 4px 52px;color:var(--muted);font-size:12.5px}
+
+/* lower */
+.lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;padding-block:40px 64px}
+.lower section{border-top:2px solid var(--ink);padding-top:14px;min-width:0}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:none;border:0;padding:8px 6px;border-radius:10px;cursor:pointer;font-size:14.5px}
+.steps button:hover{background:var(--hover)}
+.sn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1.5px solid var(--ink);font:600 12.5px/1 var(--mono)}
+.steps li.on .sn{border-color:var(--accent)}
+.steps .st{padding-top:4px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.check li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line)}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.check label{cursor:pointer;font-size:14.5px}
+.check input:checked + label{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.cw{font:500 11.5px var(--mono);color:var(--muted);letter-spacing:.04em}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+.progress span{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.link{background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13.5px}
+.facts{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:9px 16px;margin:0}
+.facts dt{color:var(--muted);font-size:13.5px}
+.facts dd{margin:0;font-size:14px}
+.src{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.src a{color:inherit}
+.qs{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px}
+.qs li::marker{font:600 13px var(--mono);color:var(--muted)}
+
+@media (max-width:900px){
+  .top{grid-template-columns:1fr}
+  .stage{position:relative;top:0;height:64vh;min-height:380px;max-height:560px}
+}
+@media (max-width:560px){
+  .hint{display:none}
+  .zdet{padding-left:12px}
+  .seg button{padding:0 10px}
+  .slot .items{margin-left:0}
+  .free{margin-left:6px}
+  .facts{grid-template-columns:1fr;gap:2px}
+  .facts dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.lbl{transition:none}.btn.spin[aria-pressed="true"] svg{animation:none}}
+</style>
+
+<header class="wrap head">
+  <div>
+    <h1>Ghost X Bag Map</h1>
+    <p class="meta"><span>GODS Ghost X · 28 L · red claw</span><span class="pill">Pockets from your photos · example kit</span></p>
+  </div>
+  <p class="lede">Where each thing goes in your office backpack. Pick a code on the bag or a pocket in the list, or press Pack it to watch the bag fill up in order.</p>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div class="stage" id="stage">
+      <div id="gl"></div>
+      <div id="labels"></div>
+      <p class="cap" id="cap" aria-live="polite"></p>
+      <p class="hint">Drag to turn · scroll to zoom</p>
+      <div class="bar" id="bar">
+        <div class="seg" role="group" aria-label="View">
+          <button id="v-front" data-view="front" aria-pressed="true">Front</button>
+          <button id="v-back" data-view="back" aria-pressed="false">Back</button>
+          <button id="v-open" data-view="open" aria-pressed="false">Opened</button>
+        </div>
+        <div class="grp">
+          <button class="btn spin" id="spinBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>Spin</button>
+          <button class="btn primary" id="packBtn">Pack it</button>
+        </div>
+      </div>
+      <div class="packbar" id="packbar" hidden>
+        <span class="pk" id="pkLabel">Step 1 of 6</span>
+        <div class="grp">
+          <button class="btn" id="pkPrev">Back</button>
+          <button class="btn primary" id="pkNext">Next</button>
+          <button class="btn" id="pkDone">Stop</button>
+        </div>
+      </div>
+      <div class="fallback" id="fallback" hidden><p>The 3D view didn't load in this browser. The list and the packing order still work.</p></div>
+    </div>
+
+    <aside class="index" aria-label="Places in the bag">
+      <h2>Where things go</h2>
+      <p class="load" id="load"></p>
+      <div id="zoneList"></div>
+      <h3>Straps and fittings</h3>
+      <div id="fitList"></div>
+    </aside>
+  </div>
+
+  <div class="lower">
+    <section>
+      <h2>Packing order</h2>
+      <p class="sub">Heavy and bulky first, small things next, laptop last. Pick a step to see it on the bag.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+    <section>
+      <h2>Before you leave</h2>
+      <p class="sub">Ticks are kept in this browser for today and clear tomorrow.</p>
+      <div class="progress"><span id="ckCount">0 of 16 packed</span><button class="link" id="ckClear">Untick all</button></div>
+      <ul class="check" id="check"></ul>
+    </section>
+    <section>
+      <h2>About this bag</h2>
+      <dl class="facts">
+        <dt>Model</dt><dd>GODS Ghost X, red and black claw print</dd>
+        <dt>Capacity</dt><dd>28 L on the seller's listing. Another shop lists the Ghost X Claw as 25 L.</dd>
+        <dt>Laptop</dt><dd>Up to 15.6 in, in the padded back panel</dd>
+        <dt>Build</dt><dd>Hard fibre shell with an angled, abrasion-resistant bottom; polyester outer, satin lining, water-resistant</dd>
+        <dt>Opens</dt><dd>From the back only. The main zip runs round the back panel, against your body. The front has no zips.</dd>
+        <dt>Outside</dt><dd>Laptop zip across the top of the back, a zip pocket low on each side, a zip pocket on one shoulder strap, trolley strap, top handle</dd>
+        <dt>Main compartment</dt><dd>Top pocket, two layered elastic centre pockets, an elastic pocket high on each side (top left and top right)</dd>
+        <dt>Organiser</dt><dd>Zip pocket, two wide stepped pockets, two small pockets, two loops on a Velcro tab, a netted elastic pocket along the bottom</dd>
+        <dt>Not on this bag</dt><dd>Outside bottle pocket, charging port</dd>
+        <dt>Size</dt><dd>About 47 × 31 × 16 cm. Estimated from photos, not measured.</dd>
+        <dt>Weight</dt><dd>Not listed. The load figure assumes about 1.2 kg.</dd>
+      </dl>
+      <p class="src">Pocket layout from your own photos of the bag (30 Nov 2026). Shape, print and specs: <a href="https://www.indiamart.com/proddetail/28l-gods-ghost-x-red-office-laptop-backpack-2856907473073.html" target="_blank" rel="noopener">IndiaMart listing and photos</a>, <a href="https://shop.kibisports.com/products/ghost-x-claw-hard-shell-anti-theft-25-liters-laptop-backpack-with-water-resistant-fabric" target="_blank" rel="noopener">Kibi Sports listing (25 L)</a>, <a href="https://www.desertcart.co/products/156694908" target="_blank" rel="noopener">Desertcart listing (15.6 in)</a>.</p>
+    </section>
+    <section>
+      <h2>Make it match your bag</h2>
+      <p class="sub">The pockets now match your photos. Answer these in the chat and the kit gets redone.</p>
+      <ol class="qs">
+        <li>What do you actually carry every day? A list, or one photo of everything laid out, is enough.</li>
+        <li>Which laptop do you carry, and what screen size?</li>
+        <li>How do you get to the office: bike, bus, metro or car?</li>
+        <li>Is the chest strap on your bag? It isn't in your photos.</li>
+        <li>Measure the bag (height, width, depth) so the model is the right size.</li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<script>
+window.BAG_DATA=(function(){
+  var ZONES=[
+    {code:'S',name:'Outside zip pockets',where:'One low on each side of the bag, plus one on a shoulder strap. All zip on the outside.',why:'You can get to them without opening the main zip, and they sit close to your body, out of easy reach for anyone behind you.',tip:'Flat, card-thin things only. The strap pocket (S3) is the easiest to reach while you walk. Many card readers work through thin fabric, so try tapping before you unzip.'},
+    {code:'L',name:'Laptop sleeve',where:'Inside the padded back panel, through the zip across the top of the back',why:'It is padded, it sits against your back, and nobody behind you can reach it.',tip:'Put the laptop in last. It is the first thing out at your desk or at a security check.'},
+    {code:'O',name:'Organiser panel',where:'Inside face of the back panel, seen when the back is unzipped and folded down',why:'Each small thing gets its own pocket, so nothing sinks to the bottom.',tip:'Keep bulky things out of here so the back panel stays flat against you. Charge the power bank the night before.'},
+    {code:'M',name:'Main compartment',where:'Inside the hard shell: five pockets on the walls, plus the floor',why:'The shell keeps its shape, so the lunch box never presses on the laptop.',tip:'Heavy things low and close to your back, soft things on top. Left and right are as you wear the bag.'}
+  ];
+  var FITTINGS=[
+    {code:'C',name:'Chest strap',where:'Clips between the shoulder straps. Detachable, and not in your photos.',why:'Stops the bag swinging on a bike or a long walk, and takes some weight off your shoulders.',tip:'Clip it about a hand’s width below your collarbone.'},
+    {code:'T',name:'Trolley strap',where:'Across the back panel, below the middle',why:'Slide it over a suitcase handle and the bag rides on top.',tip:'For travel days. It lies flat the rest of the time.'},
+    {code:'H',name:'Top handle',where:'Padded bridge where the two shoulder straps join at the top',why:'Lift the bag by the handle, not by one strap, so the straps don’t stretch.',tip:'Hang the bag by this handle if your desk has a hook.'}
+  ];
+  var SLOTS=[
+    {id:'S1',zone:'S',name:'Left side zip pocket',where:'Low on the left side, zip on the outside by the back panel'},
+    {id:'S2',zone:'S',name:'Right side zip pocket',where:'Low on the right side, zip on the outside by the back panel'},
+    {id:'S3',zone:'S',name:'Strap zip pocket',where:'Lower part of the strap that is on the right when you look at the back (your left shoulder). Zip on its inner edge.'},
+    {id:'O1',zone:'O',name:'Zip pocket',where:'Top end of the organiser'},
+    {id:'O2',zone:'O',name:'Upper wide pocket',where:'Stepped pocket below the zip pocket'},
+    {id:'O3',zone:'O',name:'Lower wide pocket',where:'The next step down'},
+    {id:'O4',zone:'O',name:'Two small pockets',where:'Side by side, near the hinge'},
+    {id:'O5',zone:'O',name:'Two loops',where:'On a Velcro tab, just above the mesh pocket'},
+    {id:'O6',zone:'O',name:'Mesh elastic pocket',where:'Netted, along the bottom edge by the hinge'},
+    {id:'M1',zone:'M',name:'Top pocket',where:'Just under the top of the main zip'},
+    {id:'M2',zone:'M',name:'Upper centre pocket',where:'Elastic, on the front wall'},
+    {id:'M3',zone:'M',name:'Lower centre pocket',where:'Elastic, layered in front of M2'},
+    {id:'M4',zone:'M',name:'Top-right elastic pocket',where:'Inside, high on the right wall'},
+    {id:'M5',zone:'M',name:'Top-left elastic pocket',where:'Inside, high on the left wall'},
+    {id:'Mf',zone:'M',name:'Floor',where:'No pocket',plain:true},
+    {id:'Mt',zone:'M',name:'On top',where:'No pocket',plain:true}
+  ];
+  var ITEMS=[
+    {id:'idcard',short:'ID card',name:'Office ID / access card',zone:'S',slot:'S1',g:10,step:6,note:'Try tapping the reader with the side of the bag first.'},
+    {id:'laptop',short:'Laptop',name:'Office laptop',zone:'L',spot:'Padded sleeve',g:1800,step:5,note:'Fits up to 15.6 in.'},
+    {id:'wallet',short:'Wallet',name:'Wallet',zone:'O',slot:'O1',g:150,step:4,note:'Only reachable from the back panel, which sits against you.'},
+    {id:'powerbank',short:'Power bank',name:'Portronics power bank + USB-C cable',zone:'O',slot:'O2',extra:'cable coiled beside it',g:240,step:4,note:'The bag has no charging port, so the cable runs from here.'},
+    {id:'mouse',short:'Mouse',name:'Mouse',zone:'O',slot:'O3',g:90,step:4},
+    {id:'buds',short:'Buds2',name:'Galaxy Buds2',zone:'O',slot:'O4',extra:'one small pocket',g:50,step:4},
+    {id:'pens',short:'Pens',name:'Two pens',zone:'O',slot:'O4',extra:'the other small pocket',g:20,step:4},
+    {id:'keys',short:'Keys',name:'Keys',zone:'O',slot:'O5',extra:'clipped to a loop',g:80,step:4},
+    {id:'tablets',short:'Tablets & tissues',name:'Tablets, sanitiser, tissues',zone:'M',slot:'M1',g:200,step:3},
+    {id:'notebook',short:'Notebook',name:'Notebook',zone:'M',slot:'M2',g:300,step:3},
+    {id:'charger',short:'Charger',name:'Laptop charger',zone:'M',slot:'M3',g:350,step:3,note:'About 350 g, so it rides in the shell rather than on the back panel.'},
+    {id:'lunch',short:'Lunch box',name:'Lunch box',zone:'M',slot:'Mf',extra:'flat, on the side nearest your back',g:800,step:2,note:'The heaviest thing in here, so it goes low and close to your back.'}
+  ];
+  var STEPS=[
+    {n:1,view:'open',open:true,text:'Stand the bag up with the straps facing you. Unzip the back panel down both sides and fold it down.'},
+    {n:2,view:'M',open:true,text:'Lunch box flat on the floor, on the side nearest your back.'},
+    {n:3,view:'M',open:true,text:'Notebook in the upper centre pocket (M2), charger in the lower one (M3), tablets and tissues in the top pocket (M1).'},
+    {n:4,view:'O',open:true,text:'Organiser: wallet in the zip pocket (O1), power bank in O2, mouse in O3, earbuds and pens in the small pockets (O4), keys on a loop (O5).'},
+    {n:5,view:'L',open:false,text:'Zip the back panel shut. Slide the laptop in through the zip across the top of the back.'},
+    {n:6,view:'S',open:false,text:'ID card into the left side zip pocket (S1). Clip the chest strap if you ride.'}
+  ];
+  return {ZONES:ZONES,FITTINGS:FITTINGS,SLOTS:SLOTS,ITEMS:ITEMS,STEPS:STEPS,BAG_G:1200};
+})();
+
+(function(){
+  var D=window.BAG_DATA, ALL=D.ZONES.concat(D.FITTINGS);
+  var st={sel:null,slot:null,item:null,pack:null};
+  var $=function(id){return document.getElementById(id)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function kg(g){return g>=1000?(Math.round(g/10)/100)+' kg':g+' g'}
+  function itemsIn(z){return D.ITEMS.filter(function(i){return i.zone===z})}
+  function zone(code){return ALL.filter(function(z){return z.code===code})[0]}
+  function slot(id){return D.SLOTS.filter(function(s){return s.id===id})[0]}
+  function item(id){return D.ITEMS.filter(function(i){return i.id===id})[0]}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cap1(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function where(i){
+    if(!i.slot) return i.spot;
+    var s=slot(i.slot), base=s.plain?s.name:s.id+' · '+s.name;
+    return base+(i.extra?', '+i.extra:'');
+  }
+
+  var total=D.ITEMS.reduce(function(a,b){return a+b.g},0)+D.BAG_G;
+  $('load').innerHTML='Packed weight about <b>'+(total/1000).toFixed(1)+' kg</b> including the bag. Typical weights, not weighed.';
+
+  function itemLi(i,inSlot){
+    var sub=inSlot?(i.extra?cap1(i.extra):''):where(i);
+    return '<li><button class="it" id="it-'+i.id+'" data-item="'+i.id+'" data-zone="'+i.zone+'"><span class="in">'+esc(i.name)+'</span><span class="ig">'+kg(i.g)+'</span>'+(sub?'<span class="is">'+esc(sub)+'</span>':'')+'</button>'+(i.note?'<p class="inote">'+esc(i.note)+'</p>':'')+'</li>';
+  }
+  function zoneHTML(z){
+    var its=itemsIn(z.code), g=its.reduce(function(a,b){return a+b.g},0);
+    var slots=D.SLOTS.filter(function(s){return s.zone===z.code});
+    var h='<div class="zone" data-code="'+z.code+'"><button class="zrow" id="zr-'+z.code+'" aria-expanded="false" aria-controls="zd-'+z.code+'">'+
+      '<span class="code">'+z.code+'</span><span class="zt"><span class="zn">'+esc(z.name)+'</span><span class="zw">'+esc(z.where)+'</span>'+
+      (its.length?'<span class="zi">'+its.map(function(i){return esc(i.short)}).join(' · ')+'</span>':'')+'</span>'+
+      (its.length?'<span class="zm">'+its.length+(its.length>1?' items':' item')+'<br>'+kg(g)+'</span>':'<span></span>')+
+      '</button><div class="zdet" id="zd-'+z.code+'" hidden><p class="why">'+esc(z.why)+'</p>';
+    if(slots.length){
+      h+='<div class="slots">'+slots.map(function(s){
+        var si=D.ITEMS.filter(function(i){return i.slot===s.id});
+        return '<div class="slot" data-slot="'+s.id+'"><button class="sl" id="sl-'+s.id+'" data-slot="'+s.id+'" data-zone="'+z.code+'"><span class="scode'+(s.plain?' plain':'')+'">'+(s.plain?'·':s.id)+'</span><span class="sname">'+esc(s.name)+'</span><span class="swhere">'+esc(s.where)+'</span></button>'+
+          (si.length?'<ul class="items">'+si.map(function(i){return itemLi(i,true)}).join('')+'</ul>':'<p class="free">Free</p>')+'</div>';
+      }).join('')+'</div>';
+    } else if(its.length){
+      h+='<ul class="items">'+its.map(function(i){return itemLi(i,false)}).join('')+'</ul>';
+    }
+    return h+'<p class="tip"><span class="tl">Tip</span>'+esc(z.tip)+'</p></div></div>';
+  }
+  $('zoneList').innerHTML=D.ZONES.map(zoneHTML).join('');
+  $('fitList').innerHTML=D.FITTINGS.map(zoneHTML).join('');
+
+  $('steps').innerHTML=D.STEPS.map(function(s,i){
+    return '<li data-i="'+i+'"><button id="step-'+s.n+'" data-i="'+i+'"><span class="sn">'+s.n+'</span><span class="st">'+esc(s.text)+'</span></button></li>';
+  }).join('');
+
+  var VIEW_OF={S:'back',L:'back',C:'back',T:'back',H:'back',O:'open',M:'open'};
+  function pressView(v){['front','back','open'].forEach(function(n){$('v-'+n).setAttribute('aria-pressed',String(n===v))})}
+
+  function caption(){
+    var c=$('cap');
+    if(st.pack!=null){var s=D.STEPS[st.pack];c.innerHTML='<strong>Step '+s.n+' of '+D.STEPS.length+'</strong>'+esc(s.text);return}
+    if(st.spin){c.innerHTML='<strong>Spin</strong>The bag turns on its own. The back panel opens and shuts, then the laptop slides out and back in.';return}
+    if(st.item){var it=item(st.item),z=zone(it.zone);c.innerHTML='<strong>'+esc(it.name)+'</strong>'+z.code+' · '+esc(z.name)+'. '+esc(where(it))+'.';return}
+    if(st.slot){var sl=slot(st.slot),si=D.ITEMS.filter(function(i){return i.slot===sl.id});
+      c.innerHTML='<strong>'+(sl.plain?'':sl.id+' · ')+esc(sl.name)+'</strong>'+esc(sl.where)+'. '+(si.length?esc(si.map(function(i){return i.short}).join(', '))+'.':'Free.');return}
+    if(st.sel){var z2=zone(st.sel);c.innerHTML='<strong>'+z2.code+' · '+esc(z2.name)+'</strong>'+esc(z2.where)+'.';return}
+    c.innerHTML='<strong>Your office bag</strong>Pick a code on the bag or a pocket in the list.';
+  }
+  function itemSlot(){return st.item?item(st.item).slot:null}
+  function sync(){
+    document.querySelectorAll('.zone').forEach(function(el){
+      var on=el.getAttribute('data-code')===st.sel;
+      el.classList.toggle('on',on);
+      el.querySelector('.zrow').setAttribute('aria-expanded',String(on));
+      el.querySelector('.zdet').hidden=!on;
+    });
+    var hs=st.slot||itemSlot();
+    document.querySelectorAll('.slot').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-slot')===hs)});
+    document.querySelectorAll('.it').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-item')===st.item)});
+    document.querySelectorAll('.steps li').forEach(function(li){li.classList.toggle('on',st.pack!=null&&+li.getAttribute('data-i')===st.pack)});
+    caption();
+  }
+  function select(code,itemId,from3d,slotId){
+    if(st.pack!=null) return;
+    if(!itemId&&!slotId&&code&&code===st.sel&&!st.item&&!st.slot&&!from3d){code=null}
+    st.sel=code||null; st.item=itemId||null; st.slot=itemId?null:(slotId||null);
+    if(st.sel&&VIEW_OF[st.sel]) pressView(VIEW_OF[st.sel]);
+    sync();
+    if(window.Bag3D) window.Bag3D.select(st.sel,st.item,st.slot);
+    if(from3d&&st.sel&&matchMedia('(min-width: 901px)').matches){
+      var row=$((st.item?'it-'+st.item:st.slot?'sl-'+st.slot:'zr-'+st.sel)); if(row) row.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
+    }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.zrow,.sl,.it,.steps button,[data-view]');
+    if(!t) return;
+    if(t.classList.contains('zrow')) select(t.parentNode.getAttribute('data-code'));
+    else if(t.classList.contains('sl')){
+      var sid=t.getAttribute('data-slot');
+      if(st.slot===sid) select(t.getAttribute('data-zone'),null,true); else select(t.getAttribute('data-zone'),null,false,sid);
+    }
+    else if(t.classList.contains('it')){
+      var id=t.getAttribute('data-item');
+      if(st.item===id) select(t.getAttribute('data-zone'),null,true); else select(t.getAttribute('data-zone'),id);
+    }
+    else if(t.hasAttribute('data-view')){
+      if(st.pack!=null) return;
+      var v=t.getAttribute('data-view'); pressView(v); if(window.Bag3D) window.Bag3D.view(v);
+    }
+    else if(t.closest('.steps')){
+      startPack(+t.getAttribute('data-i'));
+      var r=$('stage').getBoundingClientRect();
+      if(r.top<0||r.bottom>innerHeight) $('stage').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
+    }
+  });
+  document.addEventListener('bag:pick',function(e){
+    var d=e.detail||{};
+    if(!d.zone){ if(st.sel) select(null); return; }
+    select(d.zone,d.item||null,true,d.slot||null);
+  });
+
+  function startPack(i){
+    st.pack=i; st.sel=null; st.item=null; st.slot=null;
+    $('bar').hidden=true; $('packbar').hidden=false;
+    $('pkLabel').textContent='Step '+(i+1)+' of '+D.STEPS.length;
+    $('pkPrev').disabled=i===0;
+    $('pkNext').textContent=i===D.STEPS.length-1?'Finish':'Next';
+    sync();
+    if(window.Bag3D) window.Bag3D.pack(i);
+  }
+  function endPack(done){
+    st.pack=null; $('packbar').hidden=true; $('bar').hidden=false;
+    pressView('front'); sync();
+    if(done) $('cap').innerHTML='<strong>All packed</strong>About '+(total/1000).toFixed(1)+' kg on your back.';
+    if(window.Bag3D){window.Bag3D.pack(null);window.Bag3D.view('front')}
+  }
+  $('packBtn').addEventListener('click',function(){startPack(0);$('pkNext').focus()});
+  // Spin: the 3D view circles the bag on its own; any pick, view or Pack it stops it
+  $('spinBtn').addEventListener('click',function(){
+    if(!window.Bag3D) return;
+    var on=$('spinBtn').getAttribute('aria-pressed')!=='true';
+    if(on){st.sel=null;st.item=null;st.slot=null}
+    window.Bag3D.spin(on);
+  });
+  document.addEventListener('bag3d:spin',function(e){
+    var on=!!(e.detail&&e.detail.on); st.spin=on;
+    $('spinBtn').setAttribute('aria-pressed',String(on));
+    if(on) pressView(null);
+    sync();
+  });
+  $('pkPrev').addEventListener('click',function(){if(st.pack>0)startPack(st.pack-1)});
+  $('pkNext').addEventListener('click',function(){if(st.pack<D.STEPS.length-1)startPack(st.pack+1);else{endPack(true);$('packBtn').focus()}});
+  $('pkDone').addEventListener('click',function(){endPack(false);$('packBtn').focus()});
+
+  // checklist (per day, this browser only)
+  var CK=D.ITEMS.slice().sort(function(a,b){return a.step-b.step}).map(function(i){return {id:i.id,name:i.name,where:i.slot&&!slot(i.slot).plain?i.slot:i.zone}});
+  CK.push({id:'phone',name:'Phone',where:'on you'});
+  var key='ghostx.check.'+new Date().toLocaleDateString('en-CA'), done={};
+  try{
+    done=JSON.parse(localStorage.getItem(key)||'{}')||{};
+    for(var k=localStorage.length-1;k>=0;k--){var kk=localStorage.key(k);if(kk&&kk.indexOf('ghostx.check.')===0&&kk!==key)localStorage.removeItem(kk)}
+  }catch(e){done={}}
+  function save(){try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}}
+  function count(){var n=CK.filter(function(c){return done[c.id]}).length;$('ckCount').textContent=n+' of '+CK.length+' packed'}
+  $('check').innerHTML=CK.map(function(c){
+    return '<li><input type="checkbox" id="ck-'+c.id+'"'+(done[c.id]?' checked':'')+'><label for="ck-'+c.id+'">'+esc(c.name)+'</label><span class="cw">'+esc(c.where)+'</span></li>';
+  }).join('');
+  $('check').addEventListener('change',function(e){var id=e.target.id.slice(3);done[id]=e.target.checked;save();count()});
+  $('ckClear').addEventListener('click',function(){done={};save();document.querySelectorAll('#check input').forEach(function(i){i.checked=false});count()});
+  count();
+
+  function hashView(){var h=location.hash.slice(1);return ['front','back','open'].indexOf(h)>=0?h:null}
+  window.addEventListener('hashchange',function(){var v=hashView();if(v&&window.Bag3D&&st.pack==null){pressView(v);window.Bag3D.view(v)}});
+
+  document.addEventListener('bag3d:ready',function(){
+    var v=hashView(); if(v){pressView(v);window.Bag3D.view(v,true)}
+    if(st.sel) window.Bag3D.select(st.sel,st.item,st.slot);
+    if(st.pack!=null) window.Bag3D.pack(st.pack);
+  });
+  function fail(){if(!window.Bag3D){$('fallback').hidden=false;document.querySelector('.hint').hidden=true;$('spinBtn').hidden=true}}
+  document.addEventListener('bag3d:fail',fail);
+  setTimeout(fail,12000);
+  sync();
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const D = window.BAG_DATA;
+const stage = document.getElementById('stage');
+const host = document.getElementById('gl');
+const labelsEl = document.getElementById('labels');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  document.dispatchEvent(new Event('bag3d:fail'));
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.08;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.8;
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(50, 90, 70); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 1.3); rim.position.set(-70, 50, -90); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a3a, 0.35));
+
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false; controls.minDistance = 55; controls.maxDistance = 240;
+controls.maxPolarAngle = Math.PI * 0.6;
+
+// ---------- helpers ----------
+let seed = 7;
+const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const RB = (w, h, d, r = 0.8, s = 3) => new RoundedBoxGeometry(w, h, d, s, Math.min(r, Math.min(w, h, d) / 2 - 0.01));
+const cyl = (r, h) => new THREE.CylinderGeometry(r, r, h, 28);
+const lerp = (a, b, t) => a + (b - a) * Math.min(1, Math.max(0, t));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const approach = (c, t, step) => c < t ? Math.min(t, c + step) : Math.max(t, c - step);
+const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+// ---------- materials (fabric and satin use sheen, like the polyester and lining in the photos) ----------
+const fabric = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .9, sheen: .6, sheenColor: new THREE.Color(0x6c707a), sheenRoughness: .6, ...extra });
+const mat = {
+  shell: fabric(0x2b2c31, { roughness: .95, sheen: .85, sheenColor: new THREE.Color(0x80858f), flatShading: true }),
+  lining: new THREE.MeshPhysicalMaterial({ color: 0x34373e, roughness: .45, sheen: 1, sheenColor: new THREE.Color(0x9aa0ab), sheenRoughness: .35, flatShading: true, side: THREE.BackSide }),
+  trim: new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: .5 }),
+  fabric: fabric(0x222327),
+  pad: fabric(0x1b1c20),
+  strap: fabric(0x18191c, { side: THREE.DoubleSide }),
+  sidePocket: fabric(0x303137, { side: THREE.DoubleSide, flatShading: true }),
+  org: fabric(0x45484f),
+  canvas: fabric(0x5a5e67),
+  satin: new THREE.MeshPhysicalMaterial({ color: 0x4b4e57, roughness: .38, sheen: 1, sheenColor: new THREE.Color(0xb4bac4), sheenRoughness: .3 }),
+  leather: new THREE.MeshStandardMaterial({ color: 0x2d2e34, roughness: .3 }),
+  piping: new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: .35 }),
+  elastic: new THREE.MeshStandardMaterial({ color: 0x23252a, roughness: .7 }),
+  web: new THREE.MeshStandardMaterial({ color: 0x121315, roughness: .8 }),
+  buckle: new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: .4 }),
+  grip: new THREE.MeshStandardMaterial({ color: 0x0f1012, roughness: .55, side: THREE.DoubleSide }),
+  zip: new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: .4 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0xb9bdc4, roughness: .25, metalness: .9 }),
+  clay: new THREE.MeshStandardMaterial({ color: 0xe6e0d6, roughness: .62 }),
+  metal: new THREE.MeshStandardMaterial({ color: 0xcfd3d9, roughness: .38, metalness: .35 }),
+  hot: new THREE.MeshStandardMaterial({ color: 0xe2372c, roughness: .5, emissive: 0x5a0905, emissiveIntensity: .7 }),
+  hotFit: new THREE.MeshStandardMaterial({ color: 0xd8322a, roughness: .6, emissive: 0x420604, side: THREE.DoubleSide }),
+  slotHot: new THREE.MeshStandardMaterial({ color: 0x9e2820, roughness: .75, emissive: 0x2e0503 }),
+};
+
+// ---------- front print, drawn after the seller's photo: red field, four claw slashes, crown logo, GHOST X wordmark ----------
+function slash(g, x0, y0, x1, y1, w) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, N = 26, A = [], B = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, cx = x0 + dx * t, cy = y0 + dy * t;
+    const ww = w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .65) * (.78 + rand() * .45);
+    A.push([cx + nx * ww / 2 + (rand() - .5) * 4, cy + ny * ww / 2]); B.push([cx - nx * ww / 2 + (rand() - .5) * 4, cy - ny * ww / 2]);
+  }
+  g.beginPath(); g.moveTo(A[0][0], A[0][1]); A.forEach(p => g.lineTo(p[0], p[1])); B.reverse().forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill();
+}
+const printCanvas = document.createElement('canvas'); printCanvas.width = 512; printCanvas.height = 768;
+const FONT = '"Chakra Petch", "Arial Black", Arial, sans-serif';
+function drawPrint() {
+  seed = 7;
+  const g = printCanvas.getContext('2d'), W = 512, H = 768;
+  g.fillStyle = '#111113'; g.fillRect(0, 0, W, H);
+  // red field with a ragged top and a ragged right edge that leans in towards the bottom
+  const grd = g.createLinearGradient(0, 0, W * .35, H);
+  grd.addColorStop(0, '#e6271e'); grd.addColorStop(.5, '#cf1c15'); grd.addColorStop(1, '#a5130d');
+  g.fillStyle = grd; g.beginPath(); g.moveTo(0, 60);
+  for (let x = 0; x <= W * .93; x += 12) g.lineTo(x, 34 + Math.sin(x * .05) * 10 + rand() * 30);
+  for (let y = 40; y <= H; y += 12) g.lineTo(W * (.93 - .32 * y / H) + Math.sin(y * .03) * 12 + (rand() - .5) * 26, y);
+  g.lineTo(0, H); g.closePath(); g.fill();
+  for (let i = 0; i < 70; i++) { const x = rand() * W * .9, y = rand() * H, r = 10 + rand() * 50, rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(95,8,6,${.2 + rand() * .3})`); rg.addColorStop(1, 'rgba(95,8,6,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 4600; i++) { g.fillStyle = `rgba(20,4,4,${rand() * .6})`; const s = rand() * 2.6 + .6; g.fillRect(rand() * W * .93, rand() * H, s, s); }
+  const bl = g.createRadialGradient(0, H, 10, 0, H, 190); bl.addColorStop(0, 'rgba(14,14,16,.95)'); bl.addColorStop(1, 'rgba(14,14,16,0)'); g.fillStyle = bl; g.fillRect(0, H - 200, 230, 200);
+  g.strokeStyle = 'rgba(255,215,205,.24)'; g.lineWidth = 1;
+  for (let k = 0; k < 34; k++) { let x = rand() * W * .85, y = 60 + rand() * (H - 80); g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 8; s++) { x += (rand() - .5) * 30; y += (rand() - .5) * 30; g.lineTo(x, y); } g.stroke(); }
+  // three parallel claw slashes from top right to bottom left, like a three-blade claw mark
+  g.fillStyle = '#0e0e10';
+  for (const [u0, v0, u1, v1, w] of [[.40, .07, .12, .78, 62], [.66, .06, .38, .80, 68], [.90, .08, .62, .78, 62]]) slash(g, u0 * W, v0 * H, u1 * W, v1 * H, w);
+  // crown and GODS, white, on the red between the first two slashes
+  const lx = W * .455, ly = H * .27;
+  g.fillStyle = '#f2f2f2';
+  g.beginPath(); g.moveTo(lx - 17, ly - 17); g.lineTo(lx - 11, ly - 30); g.lineTo(lx - 5, ly - 21); g.lineTo(lx, ly - 35); g.lineTo(lx + 5, ly - 21); g.lineTo(lx + 11, ly - 30); g.lineTo(lx + 17, ly - 17); g.closePath(); g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = `700 30px ${FONT}`; g.fillText('GODS', lx, ly + 10);
+  // GHOST with a large X behind the O and S
+  const wy = H * .83;
+  g.font = `700 170px ${FONT}`; g.fillStyle = 'rgba(55,4,4,.55)'; g.fillText('X', W * .555, wy + 56);
+  g.font = `700 62px ${FONT}`; g.fillStyle = '#4c0807'; g.strokeStyle = 'rgba(255,120,110,.4)'; g.lineWidth = 1.5;
+  [...'GHOST'].forEach((ch, i) => { const x = W * .2 + i * W * .14; g.fillText(ch, x, wy); g.strokeText(ch, x, wy); });
+}
+drawPrint();
+const printTex = new THREE.CanvasTexture(printCanvas); printTex.colorSpace = THREE.SRGBColorSpace; printTex.anisotropy = 8;
+if (document.fonts && document.fonts.load) document.fonts.load(`700 62px "Chakra Petch"`).then(() => { drawPrint(); printTex.needsUpdate = true; }).catch(() => {});
+
+// ---------- the bag (units: cm; y up, +z = front, back panel at z<0, +x = wearer's right) ----------
+const bag = new THREE.Group(); scene.add(bag);
+const pickables = [];
+const pick = (m, zone, item, slot) => { m.userData.zone = zone; if (item) m.userData.item = item; if (slot) m.userData.slot = slot; pickables.push(m); return m; };
+const slotParts = {};
+const put = (parent, geo, material, p, zone, slot) => {
+  const m = new THREE.Mesh(geo, material); m.position.set(p[0], p[1], p[2]);
+  parent.add(pick(m, zone, null, slot));
+  if (slot) { (slotParts[slot] ||= []).push(m); m.userData.base = material; }
+  return m;
+};
+function gatherRim(parent, len, p, zone, slot) {
+  const pts = [];
+  for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push(new THREE.Vector3(-len / 2 + len * t, 0, Math.sin(t * Math.PI * len * .9) * .16)); }
+  return put(parent, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, .26, 6), mat.elastic, p, zone, slot);
+}
+
+// hard shell: a faceted hull like the photos. The back panel covers y 7..46; below it the
+// bottom-back corner is cut away at an angle (the abrasion-resistant bottom).
+const HINGE = 7;
+const P = [];
+const M2 = (x, y, z) => { P.push(new THREE.Vector3(x, y, z), new THREE.Vector3(-x, y, z)); };
+M2(15.5, HINGE, 0); M2(15, 46, 0); M2(13, 47, 2.5); M2(12, 40, 11); M2(13.5, 3, 15.5); M2(13, 0, 13); M2(14.5, 0, 6); M2(15.5, 16, 8.5);
+const hull = new ConvexGeometry(P);
+const pa = hull.attributes.position.array, na = hull.attributes.normal.array, pos = [], nor = [];
+for (let i = 0; i < pa.length; i += 9) {
+  if (na[i + 2] < -0.97 && na[i + 5] < -0.97 && na[i + 8] < -0.97) continue;
+  for (let k = 0; k < 9; k++) { pos.push(pa[i + k]); nor.push(na[i + k]); }
+}
+const shellGeo = new THREE.BufferGeometry();
+shellGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+shellGeo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+bag.add(pick(new THREE.Mesh(shellGeo, mat.shell), 'M'));
+bag.add(pick(new THREE.Mesh(shellGeo, mat.lining), 'M'));
+
+// printed front face
+{
+  const BL = V([-13.5, 3, 15.5]), BR = V([13.5, 3, 15.5]), TR = V([12, 40, 11]), TL = V([-12, 40, 11]);
+  const n = new THREE.Vector3().subVectors(BR, BL).cross(new THREE.Vector3().subVectors(TL, BL)).normalize().multiplyScalar(.06);
+  const q = [BL, BR, TR, TL].map(v => v.clone().add(n));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(q.flatMap(v => [v.x, v.y, v.z]), 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({ map: printTex, roughness: .75, polygonOffset: true, polygonOffsetFactor: -1 });
+  bag.add(pick(new THREE.Mesh(g, m), 'M'));
+}
+
+// zip track round the back opening
+{
+  const rr = (s, x, y, w, h, r) => { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+  const outer = new THREE.Shape(); rr(outer, -15.6, HINGE, 31.2, 39.5, 2.4);
+  const hole = new THREE.Path(); rr(hole, -14.2, HINGE + 1.3, 28.4, 36.9, 1.6); outer.holes.push(hole);
+  bag.add(pick(new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 1.0, bevelEnabled: false, curveSegments: 6 }), mat.trim), 'M'));
+}
+
+// ---- main compartment pockets (from the user's photos) ----
+// front wall frame: local y runs up the inside of the front wall, local -z points into the bag
+const wall = new THREE.Group(); wall.position.set(0, 3, 14.7); wall.rotation.x = -0.1212; bag.add(wall);
+put(wall, RB(15, 29, .4, .15), mat.satin, [0, 14.5, -.3], 'M', 'M2');
+gatherRim(wall, 15, [0, 29, -.55], 'M', 'M2');
+put(wall, RB(15, 23, .4, .15), mat.satin, [0, 11.5, -.85], 'M', 'M3');
+gatherRim(wall, 15, [0, 23, -1.1], 'M', 'M3');
+put(wall, RB(21, 7, .4, .15), mat.satin, [0, 33.5, -.35], 'M', 'M1');
+put(wall, RB(21, .45, .6, .2), mat.piping, [0, 37, -.5], 'M', 'M1');
+// M4/M5: elastic pockets high on the right and left walls (top right / top left when opened)
+for (const [x, id] of [[12.6, 'M4'], [-12.6, 'M5']]) {
+  put(bag, RB(.4, 11, 6, .15), mat.satin, [x, 32.5, 5], 'M', id);
+  const r = gatherRim(bag, 6, [x - Math.sign(x) * .3, 38, 5], 'M', id); r.rotation.y = Math.PI / 2;
+}
+
+// ---- back panel on a hinge at its bottom edge (y = HINGE) ----
+const flapPivot = new THREE.Group(); flapPivot.position.set(0, HINGE, -0.2); bag.add(flapPivot);
+{
+  const flap = new THREE.Mesh(RB(31, 39.5, 4.4, 1.4, 4), mat.fabric); flap.position.set(0, 19.75, -2.2);
+  flapPivot.add(pick(flap, 'L'));
+  // one raised back pad with a leather strip down the middle
+  const pad = new THREE.Mesh(RB(19, 26, 1.3, .6), mat.pad); pad.position.set(0, 19, -5.05); flapPivot.add(pick(pad, 'L'));
+  const strip = new THREE.Mesh(RB(2.4, 20, .35, .15), mat.leather); strip.position.set(0, 19, -5.85); flapPivot.add(pick(strip, 'L'));
+  // laptop sleeve zip across the top of the back
+  const lz = new THREE.Mesh(RB(9, .45, .5, .15), mat.zip); lz.position.set(0, 36.3, -4.5); flapPivot.add(pick(lz, 'L'));
+  const lp = new THREE.Mesh(RB(1.1, 2.2, .3, .12), mat.zip); lp.position.set(0, 35.1, -4.75); flapPivot.add(pick(lp, 'L'));
+}
+const band = new THREE.Mesh(RB(23, 4.2, .4, .18), mat.web); band.position.set(0, 14.5, -6.25); flapPivot.add(pick(band, 'T'));
+
+// organiser on the inside face of the back panel (y measured from the hinge)
+put(flapPivot, RB(27.5, 37.5, .3, .12), mat.org, [0, 19.75, .15], 'O');
+// O6: netted elastic pocket along the bottom edge (user's bag)
+{
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2;
+  for (let i = -64; i < 320; i += 9) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 64); g.stroke(); g.beginPath(); g.moveTo(i + 64, 0); g.lineTo(i, 64); g.stroke(); }
+  const netTex = new THREE.CanvasTexture(c); netTex.colorSpace = THREE.SRGBColorSpace; netTex.anisotropy = 4;
+  const netMat = new THREE.MeshStandardMaterial({ color: 0x2a2c31, map: netTex, transparent: true, alphaTest: .35, side: THREE.DoubleSide, roughness: .8 });
+  const netHot = new THREE.MeshStandardMaterial({ color: 0xd8322a, map: netTex, transparent: true, alphaTest: .35, side: THREE.DoubleSide, roughness: .6, emissive: 0x420604 });
+  put(flapPivot, RB(27, 5.4, .3, .12), mat.satin, [0, 3.0, .4], 'O', 'O6');
+  const net = put(flapPivot, new THREE.PlaneGeometry(26.6, 5.2), netMat, [0, 3.0, 1.1], 'O', 'O6'); net.userData.hotMat = netHot;
+  gatherRim(flapPivot, 26.6, [0, 5.6, 1.15], 'O', 'O6');
+}
+for (const x of [6.6, -6.6]) {
+  put(flapPivot, RB(12.8, 4.8, .5, .2), mat.canvas, [x, 8.0, 1.0], 'O', 'O4');
+  put(flapPivot, RB(12.8, .5, .7, .22), mat.piping, [x, 10.6, 1.05], 'O', 'O4');
+}
+put(flapPivot, RB(6.5, 2.4, .25, .1), mat.zip, [-9.5, 7.4, 1.4], 'O', 'O5');
+for (const x of [-11.1, -7.9]) { const l = put(flapPivot, new THREE.TorusGeometry(.95, .22, 8, 16, Math.PI), mat.web, [x, 7.4, 1.5], 'O', 'O5'); l.rotation.x = Math.PI / 2; }
+put(flapPivot, RB(26.6, 4.6, .5, .2), mat.canvas, [0, 12.9, .8], 'O', 'O3');
+put(flapPivot, RB(26.6, .5, .7, .22), mat.piping, [0, 15.4, .85], 'O', 'O3');
+put(flapPivot, RB(26.6, 5.6, .5, .2), mat.canvas, [0, 18.2, .6], 'O', 'O2');
+put(flapPivot, RB(26.6, .5, .7, .22), mat.piping, [0, 21.2, .65], 'O', 'O2');
+put(flapPivot, RB(26.6, 11.8, .5, .2), mat.canvas, [0, 27.1, .45], 'O', 'O1');
+put(flapPivot, RB(25, .4, .5, .15), mat.zip, [0, 33.8, .55], 'O', 'O1');
+put(flapPivot, RB(1, 2, .3, .12), mat.steel, [9, 32.8, .8], 'O', 'O1');
+
+// shoulder straps: padded and wide at the top, tapering into webbing with a buckle at the bottom
+const SIDE = new THREE.Vector3(1, 0, 0);
+const strapW = s => s < .7 ? lerp(7.6, 6.0, s / .7) : s < .78 ? lerp(6.0, 3.8, (s - .7) / .08) : 3.8;
+const strapT = s => s < .7 ? 2.2 : s < .78 ? lerp(2.2, .35, (s - .7) / .08) : .35;
+function sweep(curve, wf, tf, segs = 72, s0 = 0, s1 = 1, side = SIDE) {
+  const Pn = 8, posA = [], idx = [], p = new THREE.Vector3(), tg = new THREE.Vector3(), n = new THREE.Vector3();
+  for (let i = 0; i <= segs; i++) {
+    const s = s0 + (s1 - s0) * i / segs; curve.getPointAt(s, p); curve.getTangentAt(s, tg); n.crossVectors(tg, side).normalize();
+    const hw = wf(s) / 2, ht = tf(s) / 2, c = Math.min(ht * .8, hw * .3);
+    for (const [u, v] of [[-hw + c, -ht], [hw - c, -ht], [hw, -ht + c], [hw, ht - c], [hw - c, ht], [-hw + c, ht], [-hw, ht - c], [-hw, -ht + c]]) posA.push(p.x + side.x * u + n.x * v, p.y + side.y * u + n.y * v, p.z + side.z * u + n.z * v);
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < Pn; j++) {
+    const a = i * Pn + j, b = i * Pn + (j + 1) % Pn, c2 = (i + 1) * Pn + j, d = (i + 1) * Pn + (j + 1) % Pn;
+    idx.push(a, c2, b, b, c2, d);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(posA, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const strapCurve = x => new THREE.CatmullRomCurve3([[37.6, -4.3], [39.2, -7.8], [36.2, -11.2], [28, -12.6], [18, -11.8], [9.5, -9.2], [4, -6.2], [1.4, -4.6]].map(([y, z]) => new THREE.Vector3(x, y, z)));
+const curveL = strapCurve(-8), curveR = strapCurve(8);
+for (const cv of [curveL, curveR]) flapPivot.add(pick(new THREE.Mesh(sweep(cv, strapW, strapT), mat.strap), ''));
+
+// basis on a strap: x = across, y = down the strap, z = outward (away from your body)
+function strapFrame(curve, s, lift) {
+  const p = curve.getPointAt(s), tg = curve.getTangentAt(s), out = new THREE.Vector3().crossVectors(SIDE, tg).normalize();
+  const m = new THREE.Matrix4().makeBasis(SIDE, tg, out);
+  return { pos: p.add(out.clone().multiplyScalar(strapT(s) / 2 + lift)), quat: new THREE.Quaternion().setFromRotationMatrix(m) };
+}
+const onStrap = (cv, s, lift, obj) => { const f = strapFrame(cv, s, lift); obj.position.copy(f.pos); obj.quaternion.copy(f.quat); flapPivot.add(obj); return obj; };
+// ladder-lock buckles where the padding meets the webbing
+for (const cv of [curveL, curveR]) {
+  const b = onStrap(cv, .8, .25, new THREE.Group());
+  b.add(pick(new THREE.Mesh(RB(4.6, 2.4, .7, .3), mat.buckle), ''));
+  const bar = new THREE.Mesh(RB(3.6, .35, .4, .12), mat.web); bar.position.z = .4; b.add(bar);
+}
+// small reflective crown on the right strap, as in the photos
+{
+  const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d');
+  g.fillStyle = '#e4e6ea'; g.beginPath(); g.moveTo(14, 78); g.lineTo(14, 30); g.lineTo(40, 56); g.lineTo(64, 12); g.lineTo(88, 56); g.lineTo(114, 30); g.lineTo(114, 78); g.closePath(); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .4, roughness: .3, metalness: .5 }));
+  decal.rotation.z = Math.PI; // reads upright when worn
+  onStrap(curveR, .6, .04, new THREE.Group()).add(decal);
+}
+// S3: zip pocket on the left shoulder strap (on the right when you look at the back), zip along its inner edge
+{
+  const pk = new THREE.Mesh(sweep(curveL, s => strapW(s) + .35, s => strapT(s) + .25, 20, .52, .70), mat.sidePocket);
+  flapPivot.add(pick(pk, 'S', null, 'S3')); pk.userData.base = pk.material; pk.userData.hotMat = mat.hotFit; (slotParts.S3 ||= []).push(pk);
+  const zp = [];
+  for (let i = 0; i <= 14; i++) { const s = .53 + i / 14 * .16; zp.push(curveL.getPointAt(s).add(SIDE.clone().multiplyScalar(strapW(s) / 2 + .2))); }
+  flapPivot.add(pick(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zp), 28, .22, 6), mat.zip), 'S', null, 'S3'));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.5, .1, 8, 16), mat.steel); ring.position.copy(zp[0]).add(new THREE.Vector3(.4, 0, 0)); ring.rotation.y = Math.PI / 2; flapPivot.add(pick(ring, 'S', null, 'S3'));
+}
+const s3Frame = onStrap(curveL, .61, .3, new THREE.Group());
+// top handle: the padded bridge where the left and right straps join at the top (user's photos),
+// arched so a hand fits under it, with a textured rubber grip in the middle. The laptop zip sits underneath.
+const handleParts = [];
+{
+  const across = new THREE.Vector3(0, 0, 1);
+  const bridge = new THREE.CatmullRomCurve3([[-9, 38.6, -6.4], [-7.4, 42.6, -5.9], [-4, 43.6, -5.6], [0, 43.7, -5.6], [4, 43.6, -5.6], [7.4, 42.6, -5.9], [9, 38.6, -6.4]].map(a => V(a)));
+  const hb = new THREE.Mesh(sweep(bridge, () => 7, () => 2.4, 40, 0, 1, across), mat.strap);
+  const grip = new THREE.Mesh(sweep(bridge, () => 5.6, () => 2.7, 24, .28, .72, across), mat.grip);
+  for (const m of [hb, grip]) { flapPivot.add(pick(m, 'H')); handleParts.push(m); }
+}
+
+// a zip pocket low on each side of the shell, zip on the outside along the back edge (user's photos).
+// The pocket patch and zip are projected onto the faceted side so they hug the shell.
+const probe = new THREE.Mesh(shellGeo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+const sideRay = new THREE.Raycaster();
+function onSide(sx, y, z, lift) {
+  sideRay.set(new THREE.Vector3(sx * 40, y, z), new THREE.Vector3(-sx, 0, 0));
+  const h = sideRay.intersectObject(probe, false)[0];
+  return new THREE.Vector3((h ? h.point.x : sx * 15.3) + sx * lift, y, z);
+}
+for (const [sx, id] of [[-1, 'S1'], [1, 'S2']]) {
+  const NY = 8, NZ = 5, y0 = 8.5, y1 = 21, z0 = .8, z1 = 6.5, pts = [], idx = [];
+  for (let i = 0; i <= NY; i++) for (let j = 0; j <= NZ; j++) { const p = onSide(sx, y0 + (y1 - y0) * i / NY, z0 + (z1 - z0) * j / NZ, .07); pts.push(p.x, p.y, p.z); }
+  for (let i = 0; i < NY; i++) for (let j = 0; j < NZ; j++) { const a = i * (NZ + 1) + j, b = a + 1, c = a + NZ + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const patch = new THREE.Mesh(g, mat.sidePocket); bag.add(pick(patch, 'S', null, id));
+  patch.userData.base = patch.material; patch.userData.hotMat = mat.hotFit; (slotParts[id] ||= []).push(patch);
+  const zp = Array.from({ length: 12 }, (_, i) => onSide(sx, 9 + i / 11 * 12, 1.3, .28));
+  bag.add(pick(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(zp), 24, .22, 6), mat.zip), 'S', null, id));
+  const top = zp[zp.length - 1];
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.5, .1, 8, 16), mat.steel); ring.position.copy(top).add(new THREE.Vector3(sx * .3, -.4, 0)); ring.rotation.y = Math.PI / 2; bag.add(pick(ring, 'S', null, id));
+  const tab = new THREE.Mesh(RB(.25, 1.8, .8, .1), mat.zip); tab.position.copy(top).add(new THREE.Vector3(sx * .35, -1.6, -.2)); bag.add(pick(tab, 'S', null, id));
+}
+
+// detachable chest strap
+const chest = new THREE.Group(); { const cf = strapFrame(curveL, .42, .15); chest.position.set(0, cf.pos.y, cf.pos.z); chest.quaternion.copy(cf.quat); flapPivot.add(chest); }
+const web = new THREE.Mesh(RB(16.5, 1.5, .35, .12), mat.web); chest.add(pick(web, 'C'));
+const buckle = new THREE.Mesh(RB(3.4, 2.4, .9, .35), mat.buckle); buckle.position.z = .45; chest.add(pick(buckle, 'C'));
+
+// shadow
+const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const r = g.createRadialGradient(128, 128, 8, 128, 128, 128); r.addColorStop(0, 'rgba(0,0,0,.55)'); r.addColorStop(.55, 'rgba(0,0,0,.2)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+const shadowMat = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: .9 });
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(62, 48), shadowMat); shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, .03, 7); scene.add(shadow);
+
+// ---------- items ----------
+const ITEM3D = {
+  laptop: { par: 'flap', pos: [0, 19.6, -2.2], from: [0, 40, 0], parts: [{ g: RB(24, 35.5, 1.8, .7), m: 'metal' }] },
+  wallet: { par: 'flap', pos: [5, 27, 1.6], parts: [{ g: RB(10.5, 8.8, 1.8, .6) }] },
+  powerbank: { par: 'flap', pos: [-8, 19.5, 1.9], parts: [{ g: RB(6.8, 13.8, 1.6, .6) }, { g: new THREE.TorusGeometry(2.2, .3, 8, 28), p: [15, .5, -.4] }] },
+  mouse: { par: 'flap', pos: [0, 14, 2.9], parts: [{ g: new THREE.SphereGeometry(1, 28, 18), s: [3, 5.3, 1.6] }] },
+  buds: { par: 'flap', pos: [6.6, 9.2, 2.6], parts: [{ g: RB(5, 5.2, 2.6, 1.2) }] },
+  pens: { par: 'flap', pos: [-4.55, 11, 1.7], parts: [{ g: cyl(.45, 14), p: [-.65, 0, 0] }, { g: cyl(.45, 14), p: [.65, 0, 0] }] },
+  keys: { par: 'flap', pos: [-9.5, 5.4, 1.9], parts: [{ g: new THREE.TorusGeometry(1.3, .24, 8, 20), m: 'metal', p: [0, 1.1, 0] }, { g: RB(1.4, 5, .35, .15), m: 'metal', p: [-.7, -2.2, 0], r: [0, 0, .25] }, { g: RB(1.4, 4.4, .35, .15), m: 'metal', p: [.8, -2, .2], r: [0, 0, -.3] }] },
+  tablets: { par: 'wall', pos: [0, 33, -1.8], parts: [{ g: RB(12, 6, 2.4, 1) }] },
+  notebook: { par: 'wall', pos: [0, 18, -1.75], parts: [{ g: RB(14.5, 21, 1.2, .3) }] },
+  charger: { par: 'wall', pos: [0, 14, -4], parts: [{ g: RB(7, 9.5, 2.8, .8) }] },
+  lunch: { par: 'bag', pos: [-.9, 4.25, 9.15], parts: [{ g: RB(14, 6.5, 7.5, 1.3), m: 'metal' }] },
+};
+const PARENT = { flap: flapPivot, wall, bag };
+const FROM = { flap: [0, 0, 24], wall: [0, 22, -32], bag: [0, 26, -36] };
+const items3d = [];
+for (const def of D.ITEMS) {
+  const it = { id: def.id, zone: def.zone, slot: def.slot || null, step: def.step, meshes: [], p: 1, delay: 0, pulse: 0, group: new THREE.Group() };
+  if (def.id === 'idcard') {
+    const card = new THREE.Mesh(RB(5.4, 8.6, .14, .05), mat.clay); card.userData.base = mat.clay;
+    it.group.add(pick(card, 'S', 'idcard')); it.meshes.push(card);
+    bag.add(it.group); it.group.rotation.y = Math.PI / 2; it.base = onSide(-1, 14.5, 3.4, .3); it.from = V([-10, 0, 0]);
+  } else {
+    const s = ITEM3D[def.id]; if (!s) continue;
+    for (const pt of s.parts) {
+      const m = new THREE.Mesh(pt.g, mat[pt.m || 'clay']); m.userData.base = m.material;
+      if (pt.p) m.position.set(...pt.p); if (pt.r) m.rotation.set(...pt.r); if (pt.s) m.scale.set(...pt.s);
+      it.group.add(pick(m, def.zone, def.id)); it.meshes.push(m);
+    }
+    PARENT[s.par].add(it.group);
+    it.base = V(s.pos); it.from = V(s.from || FROM[s.par]);
+  }
+  it.group.position.copy(it.base);
+  items3d.push(it);
+}
+const laptop = items3d.find(i => i.id === 'laptop');
+
+const zoneParts = { C: [web, buckle], T: [band], H: handleParts };
+for (const arr of Object.values(zoneParts)) for (const m of arr) m.userData.base = m.material;
+
+// ---------- labels ----------
+const anchor = (parent, p, n) => { const o = new THREE.Object3D(); o.position.set(...p); if (n) o.userData.n = V(n); parent.add(o); return o; };
+const ANCH = {
+  S: anchor(bag, [16.4, 15, 3.6], [1, 0, 0]),
+  S1: anchor(bag, [-16.4, 15, 3.6], [-1, 0, 0]),
+  S2: anchor(bag, [16.4, 15, 3.6], [1, 0, 0]),
+  S3: anchor(s3Frame, [3.6, 0, 0], [0, 0, 1]),
+  L: anchor(flapPivot, [0, 38, -5.0], [0, 0, -1]),
+  O: anchor(flapPivot, [13.6, 37.5, 1.0], [0, 0, 1]),
+  M: anchor(bag, [0, 25, 8]),
+  C: anchor(buckle, [0, 0, .6], [0, 0, 1]),
+  T: anchor(flapPivot, [12.5, 14.5, -6.6], [0, 0, -1]),
+  H: anchor(flapPivot, [0, 46.2, -5.6]),
+  O1: anchor(flapPivot, [12.2, 33.8, 1.2], [0, 0, 1]),
+  O2: anchor(flapPivot, [12.2, 21.2, 1.3], [0, 0, 1]),
+  O3: anchor(flapPivot, [12.2, 15.4, 1.4], [0, 0, 1]),
+  O4: anchor(flapPivot, [12.2, 10.6, 1.6], [0, 0, 1]),
+  O5: anchor(flapPivot, [-13.4, 7.4, 1.6], [0, 0, 1]),
+  O6: anchor(flapPivot, [12.2, 5.6, 1.6], [0, 0, 1]),
+  M1: anchor(wall, [11.2, 37, -.8]),
+  M2: anchor(wall, [8.7, 29, -.8]),
+  M3: anchor(wall, [8.7, 23, -1.4]),
+  M4: anchor(bag, [12.0, 39.4, 5]),
+  M5: anchor(bag, [-12.0, 39.4, 5]),
+};
+const FIT = new Set(D.FITTINGS.map(z => z.code));
+const HAS_SLOTS = new Set(D.SLOTS.map(s => s.zone));
+const mkLabel = (code, name, cls, zone, slot) => {
+  const el = document.createElement('button');
+  el.className = 'lbl' + cls; el.type = 'button';
+  el.setAttribute('aria-label', code + ', ' + name);
+  el.innerHTML = `<span class="code">${code}</span><span class="lname">${name}</span>`;
+  el.addEventListener('click', () => document.dispatchEvent(new CustomEvent('bag:pick', { detail: { zone, slot } })));
+  labelsEl.appendChild(el);
+  return { code, zone, slot, el, a: ANCH[code] };
+};
+const labels = [
+  ...[...D.ZONES, ...D.FITTINGS].map(z => mkLabel(z.code, z.name, FIT.has(z.code) ? ' fit' : '', z.code, null)),
+  ...D.SLOTS.filter(s => ANCH[s.id]).map(s => mkLabel(s.id, s.name, ' slot', s.zone, s.id)),
+];
+const _v = new THREE.Vector3(), _n = new THREE.Vector3(), _c = new THREE.Vector3();
+function updateLabels(w, h) {
+  for (const L of labels) {
+    const showSlots = packCur == null && sel === L.zone;
+    const vis = L.slot ? showSlots : !(HAS_SLOTS.has(L.code) && showSlots);
+    if (!vis) { L.el.hidden = true; continue; }
+    L.a.getWorldPosition(_v);
+    let dim = false;
+    if (L.a.userData.n) { _n.copy(L.a.userData.n).transformDirection(L.a.matrixWorld); _c.copy(camera.position).sub(_v); dim = _n.dot(_c) < 0; }
+    _v.project(camera);
+    L.el.hidden = _v.z > 1 || Math.abs(_v.x) > 1.1 || Math.abs(_v.y) > 1.1;
+    L.el.style.transform = `translate(${((_v.x + 1) / 2 * w).toFixed(1)}px,${((1 - _v.y) / 2 * h).toFixed(1)}px)`;
+    L.el.classList.toggle('dim', dim);
+  }
+}
+
+// ---------- views & state ----------
+const VIEWS = {
+  front: { pos: [66, 48, 106], tgt: [0, 23, 3], open: 0 },
+  back: { pos: [-56, 48, -110], tgt: [0, 23, -4], open: 0 },
+  open: { pos: [60, 100, -126], tgt: [0, 22, -12], open: 1 },
+  S: { pos: [-100, 34, -36], tgt: [0, 15, 3], open: 0 },
+  S1: { pos: [-100, 34, -36], tgt: [0, 15, 3], open: 0 },
+  S2: { pos: [100, 34, -36], tgt: [0, 15, 3], open: 0 },
+  S3: { pos: [-30, 30, -96], tgt: [-5, 19, -9], open: 0 },
+  L: { pos: [40, 72, -94], tgt: [0, 42, -4], open: 0, laptop: 1 },
+  O: { pos: [26, 100, -60], tgt: [0, 14, -20], open: 1 },
+  M: { pos: [6, 62, -98], tgt: [0, 29, 7], open: 1 },
+  C: { pos: [-28, 44, -84], tgt: [0, 32, -11], open: 0 },
+  T: { pos: [-36, 28, -92], tgt: [0, 21, -6], open: 0 },
+  H: { pos: [40, 84, -72], tgt: [0, 48, -5], open: 0 },
+  spin: { pos: [108, 121, 112], tgt: [0, 27, 4], open: 0 },
+};
+let openCur = 0, openTgt = 0, lapCur = 0, lapTgt = 0, sel = null, selItem = null, selSlot = null, packCur = null, camTw = null;
+
+// ---------- spin: the camera circles the bag while it loops a little show ----------
+// [seconds into the loop, back panel open?, laptop out?]: open, shut, laptop out, laptop back in
+const SHOW = [[0, 0, 0], [1.6, 1, 0], [6.6, 0, 0], [8.6, 0, 1], [12.8, 0, 0]], SHOW_LEN = 15;
+const SPIN_RATE = Math.PI * 2 / 22; // one full turn every 22 s
+let spin = false, spinT = 0, spinVel = 0, dragging = false, lapLift = 27;
+function setSpin(on) {
+  if (spin === on) return;
+  spin = on; spinT = 0;
+  if (on) { sel = null; selItem = null; selSlot = null; flyTo(VIEWS.spin); }
+  else { openTgt = 0; lapTgt = 0; }
+  applyHighlight();
+  document.dispatchEvent(new CustomEvent('bag3d:spin', { detail: { on } }));
+}
+
+function aspectK() { const a = camera.aspect || 1; return a < 1.2 ? Math.min(1.75, 1.2 / a) : 1; }
+function flyTo(v, instant) {
+  const k = aspectK(), t1 = V(v.tgt), p1 = V(v.pos).sub(t1).multiplyScalar(k).add(t1);
+  if (instant || reduce.matches) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); camTw = null; return; }
+  const s0 = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  const s1 = new THREE.Spherical().setFromVector3(p1.clone().sub(t1));
+  let dth = s1.theta - s0.theta; if (dth > Math.PI) dth -= 2 * Math.PI; if (dth < -Math.PI) dth += 2 * Math.PI;
+  camTw = { t: 0, dur: 1.0, s0, s1, dth, t0: controls.target.clone(), t1 };
+}
+controls.addEventListener('start', () => { camTw = null; dragging = true; });
+controls.addEventListener('end', () => { dragging = false; });
+
+const itemDef = id => D.ITEMS.find(i => i.id === id) || {};
+function applyHighlight() {
+  const stepN = packCur != null ? D.STEPS[packCur].n : null;
+  const hotSlot = packCur == null ? (selSlot || (selItem ? itemDef(selItem).slot : null)) : null;
+  for (const it of items3d) {
+    let hot;
+    if (stepN != null) hot = it.step === stepN;
+    else if (selItem) hot = it.id === selItem;
+    else if (selSlot) hot = it.slot === selSlot;
+    else hot = !!sel && it.zone === sel;
+    for (const m of it.meshes) m.material = hot ? mat.hot : m.userData.base;
+  }
+  for (const [s, arr] of Object.entries(slotParts)) for (const m of arr) m.material = s === hotSlot ? (m.userData.hotMat || mat.slotHot) : m.userData.base;
+  for (const [z, arr] of Object.entries(zoneParts)) for (const m of arr) {
+    m.material = (packCur == null && sel === z && !selItem && !selSlot) ? mat.hotFit : m.userData.base;
+  }
+  for (const L of labels) L.el.classList.toggle('on', packCur == null && (L.slot ? L.slot === hotSlot : (L.code === sel && !hotSlot)));
+  labelsEl.hidden = packCur != null || spin;
+}
+function pulse() {
+  if (reduce.matches) return;
+  for (const it of items3d) {
+    const hit = selItem ? it.id === selItem : selSlot ? it.slot === selSlot : (sel && it.zone === sel);
+    if (hit) it.pulse = 1;
+  }
+}
+
+window.Bag3D = {
+  spin(on) { if (packCur == null) setSpin(!!on); },
+  select(code, itemId, slotId) {
+    if (code) setSpin(false);
+    sel = code; selItem = itemId || null; selSlot = slotId || null;
+    if (packCur == null && code) {
+      const sk = slotId || (itemId ? itemDef(itemId).slot : null), v = VIEWS[sk] || VIEWS[code];
+      openTgt = v.open; lapTgt = v.laptop ? 1 : 0; flyTo(v);
+    }
+    if (!code) lapTgt = 0;
+    applyHighlight(); pulse();
+  },
+  view(name, instant) {
+    const v = VIEWS[name]; if (!v) return;
+    setSpin(false);
+    openTgt = v.open; lapTgt = 0; flyTo(v, instant);
+    if (instant) openCur = openTgt;
+  },
+  pack(i) {
+    if (i != null) setSpin(false);
+    packCur = i;
+    if (i == null) { for (const it of items3d) { it.group.visible = true; it.p = 1; } applyHighlight(); return; }
+    const s = D.STEPS[i], v = VIEWS[s.view];
+    sel = null; selItem = null; selSlot = null; openTgt = s.open ? 1 : 0; lapTgt = 0; flyTo(v);
+    let d = .35;
+    for (const it of items3d) {
+      if (it.step < s.n) { it.group.visible = true; it.p = 1; }
+      else if (it.step === s.n) { it.group.visible = true; it.p = 0; it.delay = d; d += .12; }
+      else it.group.visible = false;
+    }
+    applyHighlight();
+  },
+};
+
+// ---------- picking ----------
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const shown = o => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+function hitAt(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  for (const h of ray.intersectObjects(pickables, false)) if (shown(h.object)) return h.object;
+  return null;
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
+  if (moved > 6 || packCur != null) return;
+  const o = hitAt(e);
+  if (o && o.userData.zone === '') return;
+  const u = o ? o.userData : {};
+  document.dispatchEvent(new CustomEvent('bag:pick', { detail: { zone: u.zone || null, item: u.item || null, slot: u.slot || null } }));
+});
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.buttons) return;
+  const o = hitAt(e); renderer.domElement.style.cursor = o && o.userData.zone ? 'pointer' : 'grab';
+});
+
+// ---------- size & loop ----------
+let W = 1, H = 1;
+function resize() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+flyTo(VIEWS.front, true);
+
+const clock = new THREE.Clock();
+const _orb = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function tick() {
+  // Spin is motion the viewer asked for, so it animates even with reduced motion on
+  const dt = Math.min(clock.getDelta(), .05), fast = reduce.matches && !spin;
+  if (spin) {
+    spinT = (spinT + dt) % SHOW_LEN;
+    for (const [t, o, l] of SHOW) if (spinT >= t) { openTgt = o; lapTgt = l; }
+  }
+  openCur = fast ? openTgt : approach(openCur, openTgt, dt / (spin ? 1.4 : .9));
+  lapCur = fast ? lapTgt : approach(lapCur, lapTgt, dt / (spin ? 1.1 : .6));
+  lapLift = approach(lapLift, spin ? 21 : 27, dt * 12); // the spin lifts the laptop less so it stays in frame
+  const eo = ease(openCur), lift = smooth(0, .55, openCur);
+  flapPivot.rotation.x = -1.6 * eo;
+  bag.position.y = 6.5 * lift;
+  shadow.position.z = 7 - 18 * eo; shadow.scale.set(1 + .25 * eo, 1 + .75 * eo, 1); shadowMat.opacity = .9 - .3 * lift;
+
+  for (const it of items3d) {
+    if (it.p < 1) { if (it.delay > 0 && !fast) it.delay -= dt; else it.p = fast ? 1 : Math.min(1, it.p + dt / .7); }
+    const k = 1 - easeOut(it.p);
+    it.group.position.set(it.base.x + it.from.x * k, it.base.y + it.from.y * k + (it === laptop ? lapLift * ease(lapCur) : 0), it.base.z + it.from.z * k);
+    if (it.pulse > 0) { it.pulse = Math.max(0, it.pulse - dt * 1.8); it.group.scale.setScalar(1 + Math.sin(it.pulse * Math.PI) * .07); }
+  }
+
+  if (camTw) {
+    camTw.t += dt / camTw.dur; const e = ease(Math.min(1, camTw.t));
+    controls.target.lerpVectors(camTw.t0, camTw.t1, e);
+    const s = new THREE.Spherical(
+      camTw.s0.radius + (camTw.s1.radius - camTw.s0.radius) * e,
+      camTw.s0.phi + (camTw.s1.phi - camTw.s0.phi) * e,
+      camTw.s0.theta + camTw.dth * e);
+    camera.position.setFromSpherical(s).add(controls.target);
+    if (camTw.t >= 1) camTw = null;
+  }
+  // circle the target; eases in and out, and pauses while you drag
+  const free = !camTw && !dragging;
+  if (spin && !camTw) { // keep the pivot on the bag as the back panel folds out behind it
+    const dz = approach(controls.target.z, lerp(4, -13, eo), dt * 30) - controls.target.z;
+    controls.target.z += dz; camera.position.z += dz;
+  }
+  spinVel = approach(spinVel, spin && free ? SPIN_RATE : 0, dt * SPIN_RATE / .9);
+  if (spinVel > 0 && free) {
+    _orb.subVectors(camera.position, controls.target).applyAxisAngle(UP, spinVel * dt);
+    camera.position.copy(controls.target).add(_orb);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  updateLabels(W, H);
+  requestAnimationFrame(tick);
+}
+applyHighlight();
+requestAnimationFrame(tick);
+document.dispatchEvent(new Event('bag3d:ready'));
+</script>
+
+</body>
+</html>

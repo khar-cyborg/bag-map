@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Where each thing goes in a GODS Ghost X office backpack: a 3D packing map you can turn, open and pack step by step.">
-<title>Ghost X Bag Map</title>
+<title>Ghost X Bag Map · a 3D packing guide for the GODS Ghost X</title>
+<meta name="theme-color" content="#c21f1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghost X Bag Map">
+<meta property="og:description" content="Turn, open and pack the GODS Ghost X anti-theft office backpack in 3D, pocket by pocket.">
+<meta property="og:url" content="https://khar-cyborg.github.io/bag-map/">
+<meta property="og:image" content="https://khar-cyborg.github.io/bag-map/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ghost X Bag Map: a 3D packing guide for the GODS Ghost X backpack">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +156,9 @@ h1{font:600 clamp(1.9rem,4.4vw,3rem)/1 var(--display);letter-spacing:.01em;text-
 .facts dt{color:var(--muted);font-size:13.5px}
 .facts dd{margin:0;font-size:14px}
 .src{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding-block:18px 32px;font-size:13px;color:var(--muted)}
+.foot p{margin:0 0 6px;max-width:80ch}
+.foot a{color:inherit}
 .src a{color:inherit}
 .qs{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px}
 .qs li::marker{font:600 13px var(--mono);color:var(--muted)}
@@ -169,9 +182,9 @@ h1{font:600 clamp(1.9rem,4.4vw,3rem)/1 var(--display);letter-spacing:.01em;text-
 <header class="wrap head">
   <div>
     <h1>Ghost X Bag Map</h1>
-    <p class="meta"><span>GODS Ghost X · 28 L · red claw</span><span class="pill">Pockets from your photos · example kit</span></p>
+    <p class="meta"><span>GODS Ghost X · 28 L · red claw</span><span class="pill">Interactive 3D packing guide</span></p>
   </div>
-  <p class="lede">Where each thing goes in your office backpack. Pick a code on the bag or a pocket in the list, or press Pack it to watch the bag fill up in order.</p>
+  <p class="lede">Where each thing goes in the Ghost X, the hard-shell anti-theft office backpack from GODS. Pick a code on the bag or a pocket in the list, or press Pack it to watch the bag fill up in order.</p>
 </header>
 
 <main class="wrap">
@@ -239,21 +252,14 @@ h1{font:600 clamp(1.9rem,4.4vw,3rem)/1 var(--display);letter-spacing:.01em;text-
         <dt>Size</dt><dd>About 47 × 31 × 16 cm. Estimated from photos, not measured.</dd>
         <dt>Weight</dt><dd>Not listed. The load figure assumes about 1.2 kg.</dd>
       </dl>
-      <p class="src">Pocket layout from your own photos of the bag (30 Nov 2026). Shape, print and specs: <a href="https://www.indiamart.com/proddetail/28l-gods-ghost-x-red-office-laptop-backpack-2856907473073.html" target="_blank" rel="noopener">IndiaMart listing and photos</a>, <a href="https://shop.kibisports.com/products/ghost-x-claw-hard-shell-anti-theft-25-liters-laptop-backpack-with-water-resistant-fabric" target="_blank" rel="noopener">Kibi Sports listing (25 L)</a>, <a href="https://www.desertcart.co/products/156694908" target="_blank" rel="noopener">Desertcart listing (15.6 in)</a>.</p>
-    </section>
-    <section>
-      <h2>Make it match your bag</h2>
-      <p class="sub">The pockets now match your photos. Answer these in the chat and the kit gets redone.</p>
-      <ol class="qs">
-        <li>What do you actually carry every day? A list, or one photo of everything laid out, is enough.</li>
-        <li>Which laptop do you carry, and what screen size?</li>
-        <li>How do you get to the office: bike, bus, metro or car?</li>
-        <li>Is the chest strap on your bag? It isn't in your photos.</li>
-        <li>Measure the bag (height, width, depth) so the model is the right size.</li>
-      </ol>
+      <p class="src">Pocket layout drawn from photos of an owner’s bag (Nov 2026). Shape, print and specs: <a href="https://www.indiamart.com/proddetail/28l-gods-ghost-x-red-office-laptop-backpack-2856907473073.html" target="_blank" rel="noopener">IndiaMart listing and photos</a>, <a href="https://shop.kibisports.com/products/ghost-x-claw-hard-shell-anti-theft-25-liters-laptop-backpack-with-water-resistant-fabric" target="_blank" rel="noopener">Kibi Sports listing (25 L)</a>, <a href="https://www.desertcart.co/products/156694908" target="_blank" rel="noopener">Desertcart listing (15.6 in)</a>.</p>
     </section>
   </div>
 </main>
+<footer class="wrap foot">
+  <p>Made by a Ghost X owner as a fan project. Not affiliated with or endorsed by GODS. GODS and Ghost X are names of their owner and are used here only to describe the bag.</p>
+  <p>3D by <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (MIT). Page code under the MIT License. The kit shown is an example.</p>
+</footer>
 
 <script>
 window.BAG_DATA=(function(){
@@ -287,15 +293,15 @@ window.BAG_DATA=(function(){
     {id:'Mt',zone:'M',name:'On top',where:'No pocket',plain:true}
   ];
   var ITEMS=[
-    {id:'idcard',short:'ID card',name:'Office ID / access card',zone:'S',slot:'S1',g:10,step:6,note:'Try tapping the reader with the side of the bag first.'},
-    {id:'laptop',short:'Laptop',name:'Office laptop',zone:'L',spot:'Padded sleeve',g:1800,step:5,note:'Fits up to 15.6 in.'},
+    {id:'idcard',short:'ID card',name:'ID or access card',zone:'S',slot:'S1',g:10,step:6,note:'Try tapping the reader with the side of the bag first.'},
+    {id:'laptop',short:'Laptop',name:'Laptop',zone:'L',spot:'Padded sleeve',g:1800,step:5,note:'Fits up to 15.6 in.'},
     {id:'wallet',short:'Wallet',name:'Wallet',zone:'O',slot:'O1',g:150,step:4,note:'Only reachable from the back panel, which sits against you.'},
-    {id:'powerbank',short:'Power bank',name:'Portronics power bank + USB-C cable',zone:'O',slot:'O2',extra:'cable coiled beside it',g:240,step:4,note:'The bag has no charging port, so the cable runs from here.'},
+    {id:'powerbank',short:'Power bank',name:'Power bank + USB-C cable',zone:'O',slot:'O2',extra:'cable coiled beside it',g:240,step:4,note:'The bag has no charging port, so the cable runs from here.'},
     {id:'mouse',short:'Mouse',name:'Mouse',zone:'O',slot:'O3',g:90,step:4},
-    {id:'buds',short:'Buds2',name:'Galaxy Buds2',zone:'O',slot:'O4',extra:'one small pocket',g:50,step:4},
+    {id:'buds',short:'Earbuds',name:'Earbuds',zone:'O',slot:'O4',extra:'one small pocket',g:50,step:4},
     {id:'pens',short:'Pens',name:'Two pens',zone:'O',slot:'O4',extra:'the other small pocket',g:20,step:4},
     {id:'keys',short:'Keys',name:'Keys',zone:'O',slot:'O5',extra:'clipped to a loop',g:80,step:4},
-    {id:'tablets',short:'Tablets & tissues',name:'Tablets, sanitiser, tissues',zone:'M',slot:'M1',g:200,step:3},
+    {id:'tablets',short:'First aid & tissues',name:'First-aid pouch, sanitiser, tissues',zone:'M',slot:'M1',g:200,step:3},
     {id:'notebook',short:'Notebook',name:'Notebook',zone:'M',slot:'M2',g:300,step:3},
     {id:'charger',short:'Charger',name:'Laptop charger',zone:'M',slot:'M3',g:350,step:3,note:'About 350 g, so it rides in the shell rather than on the back panel.'},
     {id:'lunch',short:'Lunch box',name:'Lunch box',zone:'M',slot:'Mf',extra:'flat, on the side nearest your back',g:800,step:2,note:'The heaviest thing in here, so it goes low and close to your back.'}
@@ -303,7 +309,7 @@ window.BAG_DATA=(function(){
   var STEPS=[
     {n:1,view:'open',open:true,text:'Stand the bag up with the straps facing you. Unzip the back panel down both sides and fold it down.'},
     {n:2,view:'M',open:true,text:'Lunch box flat on the floor, on the side nearest your back.'},
-    {n:3,view:'M',open:true,text:'Notebook in the upper centre pocket (M2), charger in the lower one (M3), tablets and tissues in the top pocket (M1).'},
+    {n:3,view:'M',open:true,text:'Notebook in the upper centre pocket (M2), charger in the lower one (M3), first aid and tissues in the top pocket (M1).'},
     {n:4,view:'O',open:true,text:'Organiser: wallet in the zip pocket (O1), power bank in O2, mouse in O3, earbuds and pens in the small pockets (O4), keys on a loop (O5).'},
     {n:5,view:'L',open:false,text:'Zip the back panel shut. Slide the laptop in through the zip across the top of the back.'},
     {n:6,view:'S',open:false,text:'ID card into the left side zip pocket (S1). Clip the chest strap if you ride.'}
@@ -494,7 +500,7 @@ window.BAG_DATA=(function(){
 </script>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -906,7 +912,9 @@ const mkLabel = (code, name, cls, zone, slot) => {
   const el = document.createElement('button');
   el.className = 'lbl' + cls; el.type = 'button';
   el.setAttribute('aria-label', code + ', ' + name);
-  el.innerHTML = `<span class="code">${code}</span><span class="lname">${name}</span>`;
+  const c = document.createElement('span'); c.className = 'code'; c.textContent = code;
+  const n = document.createElement('span'); n.className = 'lname'; n.textContent = name;
+  el.append(c, n);
   el.addEventListener('click', () => document.dispatchEvent(new CustomEvent('bag:pick', { detail: { zone, slot } })));
   labelsEl.appendChild(el);
   return { code, zone, slot, el, a: ANCH[code] };

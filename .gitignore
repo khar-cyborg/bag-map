@@ -1,5 +1,8 @@
-# Only the page and README are published. Photos and working copies stay local.
+# Only the page, its preview image, three.js and the docs are published. Photos and working copies stay local.
 /*
 !/index.html
+!/og.png
+!/vendor/
 !/README.md
+!/LICENSE
 !/.gitignore
